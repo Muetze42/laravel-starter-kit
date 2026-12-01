@@ -25,7 +25,7 @@
         "brianium/paratest": "^7.30",
         "driftingly/rector-laravel": "^2.7",
         "fakerphp/faker": "^1.24",
-        "itsgoingd/clockwork": "^5.3",
+        "itsgoingd/clockwork": "dev-master",
         "larastan/larastan": "^3.15",
         "laravel/boost": "^2.11",
         "laravel/pail": "^1.3",
