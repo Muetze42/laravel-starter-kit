@@ -6,10 +6,13 @@
 
 declare(strict_types=1);
 
+use Rector\CodingStyle\Rector\ClassMethod\MakeInheritedMethodVisibilitySameAsParentRector;
 use Rector\Config\RectorConfig;
 use Rector\Php74\Rector\Closure\ClosureToArrowFunctionRector;
 use Rector\Php80\Rector\Class_\ClassPropertyAssignToConstructorPromotionRector;
+use Rector\Php85\Rector\FuncCall\OrdSingleByteRector;
 use Rector\PHPUnit\Set\PHPUnitSetList;
+use Rector\Renaming\Rector\MethodCall\RenameMethodRector;
 use Rector\Set\ValueObject\LevelSetList;
 use RectorLaravel\Rector\Class_\AppendsPropertyToAppendsAttributeRector;
 use RectorLaravel\Rector\Class_\BackoffPropertyToBackoffAttributeRector;
@@ -38,6 +41,7 @@ use RectorLaravel\Rector\If_\ThrowIfRector;
 use RectorLaravel\Rector\StaticCall\DispatchToHelperFunctionsRector;
 use RectorLaravel\Set\LaravelSetList;
 
+/** @noinspection PhpUnhandledExceptionInspection */
 return RectorConfig::configure()
     ->withPaths([
         __DIR__ . '/app',
@@ -49,20 +53,19 @@ return RectorConfig::configure()
         __DIR__ . '/tests',
     ])
     ->withComposerBased(phpunit: true, laravel: true)
+    ->withPhpSets(php85: true)
     ->withPreparedSets(
         deadCode: true,
         codeQuality: true,
         codingStyle: true, // @see https://getrector.com/find-rule?rectorSet=core-coding-style
         typeDeclarations: true,
         // privatization: true,
-        earlyReturn: true,
         // strictBooleans: true,
         // carbon: true,
         // rectorPreset: true,
         phpunitCodeQuality: true
     )
     ->withSets([
-        LevelSetList::UP_TO_PHP_85,
         PHPUnitSetList::COMPOSER_BASED,
 
         /**
@@ -128,6 +131,27 @@ return RectorConfig::configure()
     ->withSkip(
         skip: array_merge(
             [
+                /**
+                 * Make method visibility same as parent one.
+                 *
+                 * @see https://getrector.com/rule-detail/make-inherited-method-visibility-same-as-parent-rector
+                 */
+                MakeInheritedMethodVisibilitySameAsParentRector::class,
+
+                /**
+                 * Replace ord($str) with ord($str[0])
+                 *
+                 * @see https://getrector.com/rule-detail/ord-single-byte-rector
+                 */
+                OrdSingleByteRector::class,
+
+                /**
+                 * Turn method names to new ones.
+                 *
+                 * @see https://getrector.com/rule-detail/rename-method-rector
+                 */
+                RenameMethodRector::class,
+
                 /**
                  * Use the event or dispatch helpers instead of the static dispatch method.
                  *
