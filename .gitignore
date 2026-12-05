@@ -29,6 +29,7 @@
 /.npmrc
 /.phpunit.cache
 /.pi
+/.serena/
 /.vscode
 /.zed
 /AGENTS.md
@@ -55,3 +56,4 @@ npm-debug.log
 package.lock
 yarn-error.log
 /.phpstorm.meta.php
+
