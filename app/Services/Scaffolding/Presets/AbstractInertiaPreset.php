@@ -17,24 +17,24 @@ abstract class AbstractInertiaPreset implements PresetInterface
         return [
             'composer' => [
                 'production' => [
-                    'inertiajs/inertia-laravel' => '3.7.0',
+                    'inertiajs/inertia-laravel' => '3.8.0',
                 ],
                 'development' => [],
             ],
             'pnpm' => [
-                'production' => ['@sentry/node' => '11.11.0'],
+                'production' => ['@sentry/node' => '11.25.0'],
                 'development' => [
                     'typescript' => '6.0.3',
-                    '@types/node' => '24.19.2',
+                    '@types/node' => '24.19.4',
                     'eslint' => '9.39.5',
                     '@eslint/js' => '9.39.5',
-                    'typescript-eslint' => '8.72.1',
-                    'globals' => '17.14.0',
-                    'prettier' => '3.9.10',
-                    'eslint-config-prettier' => '10.1.8',
+                    'typescript-eslint' => '8.75.0',
+                    'globals' => '17.15.0',
+                    'prettier' => '3.10.2',
+                    'eslint-config-prettier' => '10.2.0',
                     'prettier-plugin-tailwindcss' => '0.8.1',
                     '@inertiajs/vite' => '3.11.0',
-                    '@sentry/vite-plugin' => '11.11.0',
+                    '@sentry/vite-plugin' => '11.25.0',
                 ],
             ],
         ];

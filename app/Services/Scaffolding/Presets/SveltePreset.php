@@ -25,16 +25,16 @@ class SveltePreset extends AbstractInertiaPreset
         $dependencies['pnpm'] = [
             'production' => [
                 ...$dependencies['pnpm']['production'],
-                '@sentry/svelte' => '11.11.0',
-                'svelte' => '5.57.3',
+                '@sentry/svelte' => '11.25.0',
+                'svelte' => '5.60.2',
                 '@inertiajs/svelte' => '3.11.0',
             ],
             'development' => [
                 ...$dependencies['pnpm']['development'],
-                '@sveltejs/vite-plugin-svelte' => '7.3.1',
-                'svelte-check' => '4.7.8',
-                'eslint-plugin-svelte' => '3.24.0',
-                'prettier-plugin-svelte' => '4.1.1',
+                '@sveltejs/vite-plugin-svelte' => '7.3.3',
+                'svelte-check' => '4.7.9',
+                'eslint-plugin-svelte' => '3.24.1',
+                'prettier-plugin-svelte' => '4.2.0',
             ],
         ];
 

@@ -12,7 +12,7 @@
         "php": "^8.5",
         "ext-pdo": "*",
         "laravel/agent-detector": "^2.0",
-        "laravel/framework": "^13.45",
+        "laravel/framework": "^13.46",
         "laravel/prompts": "^0.3",
         "laravel/tinker": "^3.2",
         "sentry/sentry-laravel": "^4.31",

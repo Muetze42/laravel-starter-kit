@@ -25,16 +25,16 @@ class ReactPreset extends AbstractInertiaPreset
         $dependencies['pnpm'] = [
             'production' => [
                 ...$dependencies['pnpm']['production'],
-                '@sentry/react' => '11.11.0',
+                '@sentry/react' => '11.25.0',
                 'react' => '19.3.1',
                 'react-dom' => '19.3.1',
                 '@inertiajs/react' => '3.11.0',
             ],
             'development' => [
                 ...$dependencies['pnpm']['development'],
-                '@types/react' => '19.3.0',
+                '@types/react' => '19.3.3',
                 '@types/react-dom' => '19.3.0',
-                '@vitejs/plugin-react' => '6.2.1',
+                '@vitejs/plugin-react' => '6.3.1',
                 'eslint-plugin-react' => '7.37.5',
                 'eslint-plugin-react-hooks' => '7.1.1',
             ],

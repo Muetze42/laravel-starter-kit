@@ -25,16 +25,16 @@ class VuePreset extends AbstractInertiaPreset
         $dependencies['pnpm'] = [
             'production' => [
                 ...$dependencies['pnpm']['production'],
-                '@sentry/vue' => '11.11.0',
-                'vue' => '3.5.45',
+                '@sentry/vue' => '11.25.0',
+                'vue' => '3.5.47',
                 '@inertiajs/vue3' => '3.11.0',
             ],
             'development' => [
                 ...$dependencies['pnpm']['development'],
-                '@vitejs/plugin-vue' => '6.0.10',
-                'vue-tsc' => '3.3.14',
-                'eslint-plugin-vue' => '10.12.0',
-                'vue-eslint-parser' => '10.4.1',
+                '@vitejs/plugin-vue' => '6.1.1',
+                'vue-tsc' => '3.4.1',
+                'eslint-plugin-vue' => '10.13.0',
+                'vue-eslint-parser' => '10.5.1',
             ],
         ];
 
