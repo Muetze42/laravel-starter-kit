@@ -1,3 +1,7 @@
+## Git Workflow
+
+- Leave your changes unstaged. Only the user may create or amend commits.
+
 ## Language Convention
 - Route names, URI segments, and all routing identifiers MUST be in English unless explicitly instructed otherwise.
 - Examples: `user.profile.edit`, `/orders/create` (CORRECT)
