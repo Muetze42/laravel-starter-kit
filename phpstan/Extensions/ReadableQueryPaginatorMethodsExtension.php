@@ -19,7 +19,10 @@ class ReadableQueryPaginatorMethodsExtension implements MethodsClassReflectionEx
     /**
      * Create the paginator method extension.
      */
-    public function __construct(protected ReflectionProvider $reflectionProvider) {}
+    public function __construct(protected ReflectionProvider $reflectionProvider)
+    {
+        //
+    }
 
     /**
      * Determine whether the paginator exposes a readable URL method.
@@ -47,6 +50,8 @@ class ReadableQueryPaginatorMethodsExtension implements MethodsClassReflectionEx
 
     /**
      * Get the reflected readable URL method.
+     *
+     * @throws \PHPStan\Reflection\MissingMethodFromReflectionException
      */
     public function getMethod(ClassReflection $classReflection, string $methodName): MethodReflection
     {

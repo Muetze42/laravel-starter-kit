@@ -34,6 +34,8 @@ class PsrNamingConventionRule implements Rule
      * Process a parsed node.
      *
      * @return list<RuleError>
+     *
+     * @throws \PHPStan\ShouldNotHappenException
      */
     public function processNode(Node $node, Scope $scope): array
     {
@@ -56,6 +58,8 @@ class PsrNamingConventionRule implements Rule
      * Validate an abstract class declaration.
      *
      * @return list<RuleError>
+     *
+     * @throws \PHPStan\ShouldNotHappenException
      */
     protected function validateAbstractClass(Class_ $node, Scope $scope): array
     {
@@ -83,6 +87,8 @@ class PsrNamingConventionRule implements Rule
      * Validate a declaration suffix.
      *
      * @return list<RuleError>
+     *
+     * @throws \PHPStan\ShouldNotHappenException
      */
     protected function validateSuffix(Interface_|Trait_ $node, Scope $scope, string $suffix, string $message): array
     {
@@ -103,6 +109,8 @@ class PsrNamingConventionRule implements Rule
 
     /**
      * Build a PHPStan rule error.
+     *
+     * @throws \PHPStan\ShouldNotHappenException
      */
     protected function buildError(Node $node, Scope $scope, string $message): RuleError
     {
