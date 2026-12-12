@@ -27,8 +27,10 @@ return Application::configure(basePath: dirname(__DIR__))
         }
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        $middleware->append(LowercaseEmailAddresses::class);
-        $middleware->append(SquishStrings::class);
+        $middleware->append([
+            LowercaseEmailAddresses::class,
+            SquishStrings::class,
+        ]);
         $middleware->replace(
             OriginalPreventRequestsDuringMaintenance::class,
             PreventRequestsDuringMaintenance::class
