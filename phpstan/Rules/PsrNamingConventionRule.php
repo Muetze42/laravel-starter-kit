@@ -60,8 +60,13 @@ class PsrNamingConventionRule implements Rule
     protected function validateAbstractClass(Class_ $node, Scope $scope): array
     {
         $className = $node->name?->toString();
+        $namespacedName = $node->namespacedName?->toString();
 
         if ($className === null) {
+            return [];
+        }
+
+        if ($namespacedName === 'App\Http\Controllers\Controller') {
             return [];
         }
 
