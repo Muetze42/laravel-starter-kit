@@ -4,7 +4,6 @@ use App\Providers\AppServiceProvider;
 use App\Providers\DatabaseServiceProvider;
 use App\Providers\EventServiceProvider;
 use App\Providers\HttpClientServiceProvider;
-use App\Providers\MigrationServiceProvider;
 use App\Providers\RouteServiceProvider;
 
 return [
@@ -12,6 +11,6 @@ return [
     DatabaseServiceProvider::class,
     EventServiceProvider::class,
     HttpClientServiceProvider::class,
-    MigrationServiceProvider::class,
+    // \App\Providers\MigrationServiceProvider::class,
     RouteServiceProvider::class,
 ];
