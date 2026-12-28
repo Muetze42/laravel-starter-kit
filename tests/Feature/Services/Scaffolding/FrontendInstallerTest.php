@@ -87,6 +87,9 @@ final class FrontendInstallerTest extends TestCase
 
         $this->assertFileExists($this->root . '/vite.config.ts');
         $this->assertFileExists($this->root . '/resources/js/app.ts');
+        $entry = $files->get($this->root . '/resources/js/app.ts');
+        $this->assertStringContainsString("import.meta.env.VITE_APP_NAME || 'Laravel'", $entry);
+        $this->assertStringContainsString('title: (title) => (title ? `${title} - ${appName}` : appName)', $entry);
         $this->assertFileDoesNotExist($this->root . '/vite.config.js');
         $this->assertStringContainsString('Frontend installed.', $output);
         Process::assertRan(fn (PendingProcess $process): bool => $process->path === $this->root

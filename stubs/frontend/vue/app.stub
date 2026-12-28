@@ -1,9 +1,11 @@
 import { createInertiaApp } from '@inertiajs/vue3'
 import { sentryOptions } from './sentry'
 
+const appName = import.meta.env.VITE_APP_NAME || 'Laravel'
 const Sentry = !import.meta.env.SSR && sentryOptions.dsn ? await import('@sentry/vue') : null
 
 void createInertiaApp({
+  title: (title) => (title ? `${title} - ${appName}` : appName),
   withApp(app) {
     Sentry?.init({ ...sentryOptions, app, integrations: [Sentry.browserTracingIntegration()] })
   }
