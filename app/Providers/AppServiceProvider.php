@@ -36,7 +36,6 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(MacroRegistryService $macroRegistryService): void
     {
-        $this->configureMail();
         $this->configureMacros($macroRegistryService);
         $this->configureModels();
         $this->configurePasswordRules();
@@ -63,24 +62,6 @@ class AppServiceProvider extends ServiceProvider
     {
         $this->app->bind(LengthAwarePaginator::class, ReadableQueryLengthAwarePaginator::class);
         $this->app->bind(CursorPaginator::class, ReadableQueryCursorPaginator::class);
-    }
-
-    /**
-     * Configure the application's mail settings.
-     */
-    protected function configureMail(): void
-    {
-        if (! $this->app->environment(['local', 'staging'])) {
-            return;
-        }
-
-        if (! $address = config('mail.always_to')) {
-            return;
-        }
-
-        if (is_string($address)) {
-            Mail::alwaysTo($address);
-        }
     }
 
     /**
