@@ -47,7 +47,7 @@ class {{ class }}
     }
 
     /**
-     * Handle the {{ model } "saving" event.
+     * Handle the {{ model }} "saving" event.
      */
     public function saving({{ model }} ${{ modelVariable }}): void
     {
